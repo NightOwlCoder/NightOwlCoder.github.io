@@ -3,7 +3,7 @@
      the story it tells, how it is sold, and only then how it is built.
      Drawn against real data — the 12 seats in roster.json, the six-column
      ask anatomy in asks.md, and the DeliveryReceipt/DeliveryState that
-     already exist in engine/events.rs. Nothing here is invented shape.
+     already exist in engine/delivery_receipt.rs. Nothing here is invented shape.
      The teaser follows the format study in docs/ideas/teaser-moment-mock.html. -->
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <title>scenario 01: one door</title>
@@ -183,7 +183,7 @@ through his voice pass before it went public.</p>
 <p class="lede">Measured on <code>origin/main</code>. The delegation half exists; the door is
 one field earlier in the flow and one variant at the end of it.</p>
 <p class="meta">drawn against: roster.json (12 seats) · asks.md (six-column ask anatomy) ·
-engine/events.rs DeliveryReceipt + DeliveryState</p>
+engine/delivery_receipt.rs DeliveryReceipt + DeliveryState</p>
 </div>
 
 <section>
@@ -225,33 +225,31 @@ reference; they may never replace it.</p>
 
 <section>
 <h2>The engine contract — one field earlier, one variant later</h2>
-<p>The delegation half already exists:</p>
-<pre>pub struct DeliveryReceipt {          <span class="good">// events.rs:48 — EXISTS</span>
-    pub id: String,
-    pub delivery_key: Option<String>, <span class="bad">// a per-send retry key — NOT the ask's identity</span>
-    pub target: SessionRef,           <span class="good">// who it went to, typed: { session, label }</span>
-    pub status: DeliveryState,
-    pub landed_at: DateTime<Utc>,
-}
-
-pub enum DeliveryState {              <span class="good">// events.rs:77 — EXISTS</span>
-    Queued, Landed, Seen, Dismissed, Answered,
-}                                     <span class="bad">// ends at ANSWERED</span></pre>
+<p>The delegation half already exists. A delivery receipt records who a message went to, when
+it landed, and how far it got: queued, landed, seen, dismissed, answered or lost
+(<code>crates/ilha-session/src/engine/delivery_receipt.rs:144</code>, states at
+<code>:198</code>). Its target is typed, a session with its label or an external thread
+(<code>:153</code>). Its <code>delivery_key</code> is a per-send retry key, <span class="bad">not
+the ask's identity</span>. It also carries <code>for_item</code> (<code>:162</code>): the
+ledger item the sending turn was working for, present on queries, absent on notices.</p>
 <p><b>Answered is a postal fact</b> — the message reached a seat and the seat replied. It says
 nothing about whether the stranger's bug is fixed. Every state in that enum is about the
-<i>envelope</i>; the door needs a state about the <i>work</i>. And nothing on the wire says
-<i>which ask</i> a delivery serves: <code>SessionRef</code> names a session, not an ask.</p>
+<i>envelope</i> (<i>lost</i> included: the daemon stopped before the target held it, and the
+message goes out again under a new key); the door needs a state about the <i>work</i>. The
+target names a session, not an ask; <code>for_item</code> names the ledger item, which is the
+ask's durable key when the delegation was made for one.</p>
 <table>
   <tr><th>Question</th><th>Answered by</th><th>Exists?</th></tr>
   <tr><td>Who did she hand it to?</td><td class="k">DeliveryReceipt.target</td><td class="good">yes</td></tr>
   <tr><td>Did it arrive?</td><td class="k">DeliveryState::Landed</td><td class="good">yes</td></tr>
   <tr><td>Is the seat working on it?</td><td class="k">TurnPhase (in_flight_turns)</td><td class="good">yes</td></tr>
-  <tr><td><b>Which ask is this delivery for?</b></td><td class="k">—</td><td class="bad">NO</td></tr>
-  <tr><td><b>Is the thing I asked for done?</b></td><td class="k">—</td><td class="bad">NO</td></tr>
+  <tr><td><b>Which ask is this delivery for?</b></td><td class="k">DeliveryReceipt.for_item</td><td class="good">yes, on queries sent for a ledger item</td></tr>
+  <tr><td><b>Is the thing I asked for done?</b></td><td class="k">WorkItemChanged { status, evidence }</td><td class="good">as a status with an evidence class and reference (<code>events.rs:2531</code>, fields at <code>:50</code>); <span class="bad">not as an outcome sentence</span></td></tr>
   <tr><td><b>What changed?</b></td><td class="k">—</td><td class="bad">NO</td></tr>
 </table>
 
-<p>The delta, in two places on the existing family:</p>
+<p>The delta, in two places on the existing family (a design sketch, not source: no event on
+the wire carries the outcome in the seat's words today):</p>
 <pre><span class="good">// outbound — the delegation carries the ask's identity from the moment Pepper hands it over</span>
 ask_key: String             // PA-nnn — the ledger's durable key: assigned at open, never reused,
                             // never renumbered. The engine carries a key that exists; it mints none.

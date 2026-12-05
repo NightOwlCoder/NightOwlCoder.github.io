@@ -180,7 +180,7 @@ on this machine. What is missing is the same thing every seat scenario is missin
 becoming the truth, so a seat can exist before its first session.</p>
 <p class="meta">drawn against: commands/interview.rs · prompt/builder.rs:472 · commands/trust.rs ·
 commands/retire.rs · commands/demote.rs · commands/alias.rs · commands/operator_language.rs ·
-agents/roster.rs · nightly/jobs/resident_transcript_sync.rs · GH#1010</p>
+agents/roster.rs · chat/transcript/store.rs · GH#1010</p>
 </div>
 
 <section>
@@ -236,12 +236,12 @@ agents/roster.rs · nightly/jobs/resident_transcript_sync.rs · GH#1010</p>
           the wrong resident.</td>
       <td class="k">retire.rs:75 · demote.rs:100</td></tr>
   <tr><td>Its memory moves with it</td>
-      <td>A resident's identity is a couple of KB in the roster; what makes it <i>itself</i> is the
-          transcript under <code>~/.ilha/sessions/</code>. The nightly
-          <code>resident_transcript_sync</code> copies the transcript beside the identity and
-          leaves a symlink; the daemon writes through it and never learns the file moved. Two such
-          symlinks exist on this machine right now.</td>
-      <td class="k">nightly/jobs/resident_transcript_sync.rs</td></tr>
+      <td>A resident's identity is a couple of KB in the roster; what makes it <i>itself</i> is its
+          history, its session's rows in <code>~/.ilha/db/transcripts.db</code>. The hourly backup
+          snapshots that file (<code>scripts/backup-brain.sh</code>, launchd
+          <code>dev.ilha.brain-backup</code>, <code>docs/ALWAYS_ON_HOST.md:299</code>), so
+          restoring the store restores the history.</td>
+      <td class="k">chat/transcript/store.rs · scripts/backup-brain.sh</td></tr>
   <tr><td>Twelve of these have happened</td>
       <td>The roster on this machine has 12 rows, each with name, purpose, charter, emoji, avatar
           SVG and colors; two carry granted territory. The site's residents page is drawn from those
