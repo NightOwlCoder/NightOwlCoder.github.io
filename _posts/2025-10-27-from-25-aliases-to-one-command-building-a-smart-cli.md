@@ -275,16 +275,6 @@ $ ql
 
 More importantly, I stopped thinking about my tools and started thinking about my code. That's the real productivity win.
 
-The complete code is on GitHub at [NightOwlCoder/quick-launch](https://github.com/NightOwlCoder/quick-launch). Setup takes 5 minutes:
-
-```bash
-git clone https://github.com/NightOwlCoder/quick-launch.git
-cd quick-launch
-./setup.sh
-# Add shell function to .zshrc
-# Edit projects.md with your projects
-```
-
 Now when someone asks "how do you manage all those projects?", I can honestly say: "I don't. My launcher does."
 
 ---

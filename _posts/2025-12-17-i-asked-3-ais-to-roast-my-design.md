@@ -218,6 +218,6 @@ You'll be surprised what they find. And even more surprised when they disagree.
 | 4 | [Building AI Teams That Actually Argue Back](#) <!-- Coming soon! --> |
 | 5 | [A Spec Written by 4 Minds](#) <!-- Coming soon! --> |
 
-**GitHub:** [QL Crew Spec (V3)](https://github.com/NightOwlCoder/quick-launch/blob/master/docs/specs/SPEC_QL_CREW_MULTI_AGENT_V3.md){:target="_blank"}
+**GitHub:** QL Crew Spec (V3) (private repo)
 
 

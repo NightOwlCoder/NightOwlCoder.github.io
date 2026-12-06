@@ -16,7 +16,7 @@ I found out yesterday when my QL Chat Mentor—an AI assistant I built to help m
 
 ## The Setup
 
-I built [QL Chat Mentor](https://github.com/NightOwlCoder/quick-launch) as a conversational interface for my Quick Launch toolkit. It loads an `AGENTS.md` file containing all its knowledge—commands, workflows, project context—and uses that to assist me.
+I built QL Chat Mentor as a conversational interface for my Quick Launch toolkit. It loads an `AGENTS.md` file containing all its knowledge—commands, workflows, project context—and uses that to assist me.
 
 It worked great when I ran it from the project directory:
 
@@ -179,6 +179,6 @@ The AI performed surgery on its own brain while conscious.
 
 ---
 
-*The code is open source at [NightOwlCoder/quick-launch](https://github.com/NightOwlCoder/quick-launch). The specific fix is in [this commit](https://github.com/NightOwlCoder/quick-launch/commit/f5de724).*
+*The code is private.*
 
 

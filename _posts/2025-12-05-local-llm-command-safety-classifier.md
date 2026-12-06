@@ -48,7 +48,7 @@ Even Microsoft's VSCode has an [open issue](https://github.com/microsoft/vscode/
 
 ## The Solution: Local LLM Classification
 
-I built this in [QL Chat](https://github.com/NightOwlCoder/quick-launch), my AI coding mentor tool. Here's how it works:
+I built this in QL Chat, my AI coding mentor tool. Here's how it works:
 
 ```python
 def classify_command_safety(command: str) -> Tuple[bool, str]:
@@ -226,4 +226,4 @@ The attack vectors get more sophisticated with each part. Follow along to see ho
 
 ---
 
-**The code is open source:** [github.com/NightOwlCoder/quick-launch](https://github.com/NightOwlCoder/quick-launch)
+**The code is private.**
